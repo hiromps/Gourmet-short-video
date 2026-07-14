@@ -1,0 +1,19 @@
+{
+  "fps": 60,
+  "theme": "yui",
+  "cuts": [
+    {
+      "src": "uploads/sample.mp4",
+      "inSec": 0,
+      "outSec": 1.5,
+      "main": { "text": "まるで絵本の中みたい", "highlight": "絵本の中", "highlightColor": "yellow" }
+    },
+    {
+      "src": "uploads/sample.mp4",
+      "inSec": 2.0,
+      "outSec": 3.8,
+      "main": { "text": "30種類以上が食べ放題", "highlight": "30種類", "highlightColor": "red" },
+      "price": { "text": "3,980円" }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# Remotion render output
+reel/out/
+reel-yui/out/
+
+# real shoot footage / client media (not for public distribution)
+reel/public/
+reel-yui/public/
+reel/cuts/
+reel-yui/cuts.json
+uploads/
+outputs/
+ig-profile.png
+
+# duplicate/backup skill artifacts (source of truth is .claude/skills/)
+/instagram-daihon-extracted/
+instagram-daihon.skill.bak
+/yui-daihon/
+
+# tool logs
+.playwright-mcp/
