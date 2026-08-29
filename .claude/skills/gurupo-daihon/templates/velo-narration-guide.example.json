@@ -1,0 +1,42 @@
+{
+  "app": "VELO",
+  "audio_generated_by_skill": false,
+  "narration_style": {
+    "dialect": "natural_kansai",
+    "persona": "映像を見ながら頭の中でリアクションする自然な心の声",
+    "avoid": [
+      "コテコテの芸人調",
+      "毎文の語尾を関西弁にする",
+      "映像にない情報の断定",
+      "人間の発話へのかぶせ"
+    ]
+  },
+  "segments": [
+    {
+      "segment_id": "VN001",
+      "timeline_start": 0.2,
+      "timeline_end": 2.0,
+      "max_duration_seconds": 1.8,
+      "text": "これ安すぎん!?",
+      "purpose": "値段が映った瞬間の驚き",
+      "narration_mode": "kansai_inner_voice",
+      "delivery": "surprised",
+      "visual_trigger": "メニューまたは値札の価格が読める瞬間",
+      "overlaps_human_speech": false,
+      "notes": "VELOで短く、リアルな独り言として後付けする"
+    },
+    {
+      "segment_id": "VN002",
+      "timeline_start": 4.8,
+      "timeline_end": 5.8,
+      "max_duration_seconds": 1.0,
+      "text": "どれどれ",
+      "purpose": "メニューを見る動作への心の声",
+      "narration_mode": "kansai_inner_voice",
+      "delivery": "curious",
+      "visual_trigger": "人物がメニューを開く、指で追う、券売機を見る瞬間",
+      "overlaps_human_speech": false,
+      "notes": "小さくつぶやくようなニュアンス"
+    }
+  ]
+}

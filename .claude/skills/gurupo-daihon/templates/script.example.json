@@ -1,0 +1,24 @@
+{
+  "title": "",
+  "hook": "",
+  "target_duration_seconds": 72,
+  "scenes": [
+    {
+      "scene_id": "S01",
+      "role": "product_hero",
+      "start": 0.0,
+      "end": 2.5,
+      "visual": "最も魅力的な商品寄り",
+      "audio_type": "bgm_and_ambient",
+      "human_speech_id": null,
+      "velo_narration_segment_id": "VN001",
+      "subtitle": "",
+      "subtitle_style": "explanation_white",
+      "transition_out": "illustration_optional",
+      "source_candidates": [],
+      "narration_mode": "kansai_inner_voice",
+      "narration_delivery": "surprised",
+      "narration_visual_trigger": "商品または価格が明確に見えた瞬間"
+    }
+  ]
+}

@@ -66,7 +66,7 @@ export const GourmetReel: React.FC<ReelData> = (data) => {
               playbackRate={cut.playbackRate ?? 1}
               style={{width: '100%', height: '100%', objectFit: 'cover'}}
             />
-            {cut.main && !cut.subs ? <MainTelop theme={theme} {...cut.main} /> : null}
+            {cut.main && !cut.subs ? <MainTelop theme={theme} hasPrice={!!cut.price} {...cut.main} /> : null}
             {/* 会話クリップ：発話に同期して字幕を切り替える（絶対秒→カット内フレームに変換） */}
             {cut.subs?.map((s, j) => {
               const rate = cut.playbackRate ?? 1;

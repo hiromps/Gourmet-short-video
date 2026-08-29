@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "fish-audio": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@zhoujinandrew/fish-audio-mcp-server"],
+      "env": {
+        "FISH_API_KEY": "${FISH_API_KEY}",
+        "FISH_MODEL_ID": "s2.1-pro-free",
+        "FISH_REFERENCE_ID": "b8fac7c7ca8b439ea391a0d1ea7c7938",
+        "FISH_OUTPUT_FORMAT": "wav",
+        "FISH_MP3_BITRATE": "192",
+        "FISH_AUTO_PLAY": "false",
+        "AUDIO_OUTPUT_DIR": "${CLAUDE_PROJECT_DIR:-.}/outputs/fish-audio"
+      }
+    }
+  }
+}

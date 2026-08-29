@@ -1,0 +1,40 @@
+{
+  "fps": 30,
+  "bgm": {"file": "bgm/track.mp3", "volume": 0.18},
+  "showVeloMarkers": false,
+  "clips": [
+    {
+      "src": "videos/hero.mp4",
+      "inSec": 0.0,
+      "outSec": 2.5,
+      "speed": 1.0,
+      "keepAudio": false,
+      "subtitles": [
+        {"startSec": 0.2, "endSec": 2.4, "text": "この見た目、最後まで見てほしい", "speaker": "explanation"}
+      ],
+      "veloSegmentId": "VN001"
+    },
+    {
+      "src": "videos/exterior.mp4",
+      "inSec": 1.0,
+      "outSec": 4.0,
+      "speed": 1.0,
+      "keepAudio": false,
+      "subtitles": [
+        {"startSec": 2.5, "endSec": 5.4, "text": "駅から歩いて行ける\n専門店", "speaker": "explanation", "emphasis": "専門店"}
+      ],
+      "illustration": {"src": "illustrations/arrow.png", "durationSec": 0.4, "anim": "popIn"}
+    },
+    {
+      "src": "videos/talk.mp4",
+      "inSec": 0.0,
+      "outSec": 4.5,
+      "speed": 1.0,
+      "keepAudio": true,
+      "subtitles": [
+        {"startSec": 5.5, "endSec": 8.0, "text": "これ、うちの一番人気なんです", "speaker": "female"},
+        {"startSec": 8.1, "endSec": 10.0, "text": "毎朝この時間から仕込んでます", "speaker": "male"}
+      ]
+    }
+  ]
+}

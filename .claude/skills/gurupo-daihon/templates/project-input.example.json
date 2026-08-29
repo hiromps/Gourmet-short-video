@@ -1,0 +1,35 @@
+{
+  "project_name": "店舗名_商品名",
+  "store": {
+    "name": "",
+    "branch": "",
+    "address": "",
+    "official_url": "",
+    "hours": "",
+    "closed_days": "",
+    "last_order": "",
+    "nearest_station": "",
+    "station_exit": "",
+    "walk_minutes": null,
+    "parking": "unknown",
+    "nearby_coin_parking": "unknown"
+  },
+  "featured_items": [
+    {
+      "name": "",
+      "price_yen": null,
+      "notes": ""
+    }
+  ],
+  "target_duration_seconds": 72,
+  "platforms": [
+    "Instagram Reels",
+    "TikTok",
+    "YouTube Shorts"
+  ],
+  "bgm": {
+    "file": "",
+    "use_single_track": true
+  },
+  "additional_instructions": ""
+}

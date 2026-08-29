@@ -10,6 +10,9 @@ export type MainTelopDef = {
   // vertical(既定)=縦書き・画面中央 / horizontal=横書き・上部（人物・会話シーン用）
   // 下部配置は存在しない（禁止仕様）
   orientation?: 'vertical' | 'horizontal';
+  // 話者色分け（VLOG風のセリフ字幕）。指定なし=白（ナレーション/説明テロップ）
+  // male=青 / female=ピンク。実際のセリフ字幕(subs)にのみ付ける
+  speaker?: 'male' | 'female';
 };
 
 export type PriceTelopDef = {

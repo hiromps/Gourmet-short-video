@@ -1,0 +1,20 @@
+{
+  "fps": 60,
+  "theme": "pop",
+  "cuts": [
+    {
+      "src": "uploads/sample.mp4",
+      "inSec": 0,
+      "outSec": 1.5,
+      "main": { "text": "皮はパリッパリで旨すぎた", "highlight": "旨すぎた", "highlightColor": "yellow" },
+      "price": { "text": "290円" }
+    },
+    {
+      "src": "uploads/sample.mp4",
+      "inSec": 2.0,
+      "outSec": 3.8,
+      "badge": "第3位",
+      "main": { "text": "80歳の店主が60年間ワンオペ", "highlight": "60年間", "highlightColor": "red" }
+    }
+  ]
+}

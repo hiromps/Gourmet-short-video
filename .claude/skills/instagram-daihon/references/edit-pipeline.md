@@ -103,7 +103,7 @@ IN/OUT点を置けば発話が切れない。検出結果が怪しい場合（BG
 
 ## 手順
 
-### Step 1: 素材の把握（ffprobe）
+### Step 1: 素材の把握・内容確認・リネーム（ffprobe）
 
 ```bash
 for f in /mnt/user-data/uploads/*.{mp4,mov,MP4,MOV} ; do
@@ -114,20 +114,36 @@ done
 縦横・尺・fpsを確認。横動画しかない場合はユーザーに確認の上、
 `objectFit: cover` の中央クロップで縦化する（テンプレートのデフォルト挙動）。
 
-### Step 2: カット表の作成（ユーザー承認を取る）
+続けて各素材の中身を確認する。`IMG_0001.mp4` のような連番ファイル名のままでは
+Claudeもユーザーも後から中身を判別できず、フック候補を提示できないため、
+**必ずリネーム前提で内容確認を行う**：
 
-台本の5段構造に素材を割り当てたカット表を作り、**編集前にユーザーに見せて承認を得る**。
-形式：`No. | 台本パート | 種別(通常/会話) | 素材ファイル | IN点 | OUT点 | 尺 | テロップ文`
-
-素材に会話・語り・やり取りが含まれる場合は先に全素材の音声を確認し、
-該当クリップを「会話」種別にして**保護規則（前節）を適用する**。
-会話のIN/OUT点は silencedetect で文の切れ目に合わせる。
-
-素材のどこが使えるかは、各素材から1秒おきにフレームを抽出して目視確認する：
 ```bash
 ffmpeg -y -i input.mp4 -vf "fps=1,scale=270:-1,tile=6x5" preview.png
 ```
 （タイル画像をviewで見て、料理の登場・箸上げ・湯気などの見せ場を特定する）
+
+- 内容確認と同時に**素材カタログ**を作り、ユーザーに提示する：
+  `No. | 元ファイル名 | リネーム後 | 内容 | 使えそうな秒数レンジ | 種別(通常/会話)`
+- リネーム後の名前は `NN_内容slug.ext`（例：`01_gaikan.mp4`, `02_menu-ban.mp4`,
+  `03_teikyou.mp4`）。英数字・ハイフンのみ（日本語ファイル名はツール互換性のため避ける）。
+- **元の素材フォルダのファイルはリネームしない**（ユーザーの元データを保持する）。
+  実際のリネームは Step 3 で `public/uploads/` へコピーする際にこのマッピングどおり行う。
+- このカタログをもとに、Step 2 でフック候補をユーザーに確認する。
+
+### Step 2: カット表の作成（フック候補はユーザーに確認、それ以外はユーザー承認を取る）
+
+**冒頭フックに使う素材は、Claudeが一方的に決めない。** 素材カタログからフック案×3
+（SKILL.md Step 0）を証明できそうな候補クリップを添えて、「どのクリップの何秒〜何秒」
+「何を見せるか」を**毎回ユーザーに質問し、採用するクリップと並び順を確定させてから**
+カット表を作る（AskUserQuestionまたは通常の質問で確認する）。フック以外の区間は
+台本の5段構造に沿ってClaudeが素材カタログから割り当ててよいが、最終的なカット表は
+**編集前にユーザーに見せて承認を得る**。
+形式：`No. | 台本パート | 種別(通常/会話) | 素材ファイル(リネーム後) | IN点 | OUT点 | 尺 | テロップ文`
+
+素材に会話・語り・やり取りが含まれる場合は先に全素材の音声を確認し、
+該当クリップを「会話」種別にして**保護規則（前節）を適用する**。
+会話のIN/OUT点は silencedetect で文の切れ目に合わせる。
 
 ### Step 3: Remotionプロジェクトの準備（初回のみ）
 
@@ -136,7 +152,10 @@ cp -r <このスキル>/assets/remotion-template /mnt/user-data/work/reel
 cd /mnt/user-data/work/reel
 npm install          # 初回のみ。remotion / @remotion/cli / @remotion/google-fonts
 mkdir -p public/uploads
-cp /mnt/user-data/uploads/*.{mp4,mov,MP4,MOV} public/uploads/ 2>/dev/null
+# Step 1の素材カタログのマッピングどおり、1本ずつリネームしながらコピーする
+cp /mnt/user-data/uploads/IMG_0001.mp4 public/uploads/01_gaikan.mp4
+cp /mnt/user-data/uploads/IMG_0002.mp4 public/uploads/02_teikyou.mp4
+# ...（カタログの全行分）
 ```
 素材は必ず `public/` 配下に置く（`staticFile()` で参照するため）。
 
@@ -159,15 +178,14 @@ ffmpeg -y -i <4K素材> -vf "crop=ih*9/16:ih,scale=1080:1920" -r <素材fps> \
   "theme": "pop",
   "cuts": [
     {
-      "src": "uploads/kouraku/IMG_0001.mp4",
+      "src": "uploads/01_gaikan.mp4",
       "inSec": 12.4,
       "outSec": 14.1,
       "playbackRate": 1,
-      "main": { "text": "皮はパリッパリで旨すぎた", "highlight": "旨すぎた", "highlightColor": "yellow" },
-      "price": { "text": "290円", "side": "right" }
+      "main": { "text": "皮はパリッパリで旨すぎた", "highlight": "旨すぎた", "highlightColor": "yellow" }
     },
     {
-      "src": "uploads/kouraku/IMG_0002.mp4",
+      "src": "uploads/02_teikyou.mp4",
       "inSec": 3.0,
       "outSec": 4.8,
       "badge": "第3位",
@@ -184,9 +202,10 @@ ffmpeg -y -i <4K素材> -vf "crop=ih*9/16:ih,scale=1080:1920" -r <素材fps> \
 - `inSec`/`outSec`：素材内のIN/OUT点（秒、小数可）。カット尺 = (out−in)÷playbackRate
 - `main`：メインテロップ。カットの表示中ずっと出る。**既定は縦書き・画面中央**。
   人物・会話シーンのみ `"orientation": "horizontal"` で上部横書き（下部配置は不可）。
-  `highlight` は文中の完全一致部分文字列を色替え（yellow=味・価格・驚き／red=警告系のみ）
-- `price`：価格テロップ。**付けるのは1動画3〜4カットまで**。
-  位置は**中央上部が標準**（`side` 省略）。重要な映像と被るときのみ "left"/"right" で逃がす
+  `highlight` は文中の完全一致部分文字列を色替え（yellow=味・驚き／red=警告系のみ）。
+  **価格・合計金額はmain.textに書かない**（金額はキャプションの「頂いたもの」のみ）
+- `price`：**使わない（廃止）**。独立した価格ポップインは縦書きメインテロップと被り、
+  文中に組み込んでも縦書きは桁の多い数字が読みにくい。金額情報はキャプション専用
 - `badge`：ランキング型・まとめ型で順位/店名をカット頭に出す（例:"第3位","①幸楽"）。
   F2/F6以外では使わない
 - `subs`：会話クリップ専用の発話同期字幕（前節参照）。`main` と併用しない

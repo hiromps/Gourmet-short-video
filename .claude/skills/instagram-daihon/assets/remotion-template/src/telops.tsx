@@ -101,12 +101,13 @@ const outlined = (width: number, color: string): React.CSSProperties => ({
 // ── 層2: メインテロップ（カット同期） ─────────────────────────────
 // 基本は縦書き・画面中央（映像との被りは許容）。下部配置は禁止。
 // 人物・会話シーンのみ orientation: "horizontal" で上部横書きにできる。
-export const MainTelop: React.FC<MainTelopDef & {theme: ThemeName}> = ({
+export const MainTelop: React.FC<MainTelopDef & {theme: ThemeName; hasPrice?: boolean}> = ({
   text,
   highlight,
   highlightColor = 'yellow',
   orientation = 'vertical',
   theme,
+  hasPrice = false,
 }) => {
   const t = THEMES[theme];
   const frame = useCurrentFrame();
@@ -147,8 +148,11 @@ export const MainTelop: React.FC<MainTelopDef & {theme: ThemeName}> = ({
   };
 
   if (vertical) {
+    // price併記時は縦書きブロックの中心を price(top:220〜350px想定) より下へ逃がす。
+    // 長文（高さ1400px近くまで使う文）は画面中央centeringだと上端がprice帯と被るため。
+    const topInset = hasPrice ? 380 : 0;
     return (
-      <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
+      <AbsoluteFill style={{top: topInset, justifyContent: 'center', alignItems: 'center'}}>
         <div
           style={{
             ...textStyle,

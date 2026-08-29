@@ -14,10 +14,16 @@ uploads/
 outputs/
 ig-profile.png
 
+# per-project working directories (source footage, renders, node_modules)
+/work/
+
 # duplicate/backup skill artifacts (source of truth is .claude/skills/)
 /instagram-daihon-extracted/
 instagram-daihon.skill.bak
 /yui-daihon/
+/gurupo-daihon/
 
 # tool logs
 .playwright-mcp/
+robocopy_log.txt
+scene_out.txt

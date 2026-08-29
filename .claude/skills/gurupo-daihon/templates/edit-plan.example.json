@@ -1,0 +1,80 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "minimum_duration_seconds": 60.1,
+  "opening_sequence": [
+    "product_hero",
+    "exterior",
+    "ordering",
+    "human_speech"
+  ],
+  "synthetic_voice_enabled": false,
+  "bgm": {
+    "file": "input/bgm/track.mp3",
+    "volume": 0.18,
+    "note": "全編1曲。人間発話中の自動ダッキングはRemotion側では行わず、必要ならffmpegで後処理"
+  },
+  "clips": [
+    {
+      "id": "C001",
+      "source_file": "input/videos/hero.mp4",
+      "source_in": 0.0,
+      "source_out": 2.5,
+      "timeline_in": 0.0,
+      "timeline_out": 2.5,
+      "category": "product_hero",
+      "speed": 1.0,
+      "keep_original_audio": false,
+      "face_mosaic": false,
+      "transition": "none",
+      "illustration": null,
+      "subtitles": [
+        {
+          "timeline_start": 0.2,
+          "timeline_end": 2.4,
+          "text": "この見た目、最後まで見てほしい",
+          "speaker": "explanation",
+          "emphasis": ""
+        }
+      ],
+      "velo_narration_segment_id": "VN001"
+    },
+    {
+      "id": "C002",
+      "source_file": "input/videos/talk.mp4",
+      "source_in": 0.0,
+      "source_out": 4.5,
+      "timeline_in": 2.5,
+      "timeline_out": 7.0,
+      "category": "human_speech",
+      "speed": 1.0,
+      "keep_original_audio": true,
+      "face_mosaic": true,
+      "face_mosaic_source": "input/videos/_mosaic/talk.mp4",
+      "transition": "none",
+      "illustration": {
+        "src": "input/illustrations/arrow.png",
+        "duration_seconds": 0.4,
+        "anim": "popIn"
+      },
+      "subtitles": [
+        {
+          "timeline_start": 2.6,
+          "timeline_end": 5.0,
+          "text": "これ、うちの一番人気なんです",
+          "speaker": "female",
+          "emphasis": "一番人気"
+        }
+      ],
+      "velo_narration_segment_id": null
+    }
+  ],
+  "human_speech_coverage": {
+    "total_detected": 0,
+    "total_included": 0,
+    "omitted": []
+  }
+}
