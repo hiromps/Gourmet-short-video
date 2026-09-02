@@ -27,3 +27,7 @@ instagram-daihon.skill.bak
 .playwright-mcp/
 robocopy_log.txt
 scene_out.txt
+
+# python bytecode
+__pycache__/
+*.pyc
