@@ -1,0 +1,47 @@
+{
+  "fps": 30,
+  "bpm": 85,
+  "theme": "stylish",
+  "sourceAudio": false,
+  "music": {
+    "src": "music/track.mp3",
+    "startSec": 0,
+    "volume": [
+      { "sec": 0, "vol": 1 },
+      { "sec": 14.0, "vol": 1 },
+      { "sec": 14.15, "vol": 0 },
+      { "sec": 16.35, "vol": 0 },
+      { "sec": 16.45, "vol": 1 }
+    ],
+    "fadeOutSec": 0.8
+  },
+  "grade": { "preset": "warm", "vignette": 0.35, "grain": 0 },
+  "cuts": [
+    { "src": "uploads/sample/01_entrance.mp4",  "inSec": 1.0, "beats": 2, "motion": "whipIn",    "note": "①フック：入口へ突入（ホイップイン）",
+      "main": { "text": "梅田、9割が知らない", "highlight": "9割", "highlightColor": "yellow" } },
+    { "src": "uploads/sample/02_entrance2.mp4", "inSec": 0.5, "beats": 1, "motion": "driftOut",  "note": "入口 別角度（線形）" },
+    { "src": "uploads/sample/03_hallway.mp4",   "inSec": 0.5, "beats": 2, "motion": "pullAccel", "note": "店内へ。加速して抜ける→ドロップ" },
+    { "src": "uploads/sample/04_hallway2.mp4",  "inSec": 0.5, "beats": 1, "motion": "sCurve",    "note": "ドロップ直撃：1.6倍の大ズーム" },
+    { "src": "uploads/sample/05_kitchen.mp4",   "inSec": 0.5, "beats": 2, "motion": "drift",     "note": "②証明：厨房・調理（線形プッシュ）" },
+    { "src": "uploads/sample/06_kitchen2.mp4",  "inSec": 0.5, "beats": 1, "motion": "drift" },
+    { "src": "uploads/sample/07_sign.mp4",      "inSec": 0.5, "beats": 1, "motion": "drift",     "note": "店名リビール（看板）",
+      "main": { "text": "その名も〇〇", "orientation": "horizontal" } },
+    { "src": "uploads/sample/08_table.mp4",     "inSec": 0.5, "beats": 1, "motion": "drift" },
+    { "src": "uploads/sample/09_seats.mp4",     "inSec": 0.5, "beats": 2, "motion": "pushAccel", "note": "加速→ブラーで抜ける" },
+    { "src": "uploads/sample/10_window.mp4",    "inSec": 0.5, "beats": 2, "motion": "pullAccel", "transitionIn": { "type": "whipBlur" }, "note": "ブラーから入り、引きながら抜ける" },
+    { "src": "uploads/sample/11_table2.mp4",    "inSec": 0.5, "beats": 2, "motion": "dome",      "transitionIn": { "type": "whipBlur" }, "note": "ゆったり横スライド" },
+    { "src": "uploads/sample/12_dish_hero.mp4", "inSec": 0.5, "beats": 1, "motion": "pushAccel", "note": "③商品：看板メニュー寄り" },
+    { "src": "uploads/sample/13_dish_side.mp4", "inSec": 0.5, "beats": 1, "motion": "settle" },
+    { "src": "uploads/sample/14_dish_set.mp4",  "inSec": 0.5, "beats": 1, "motion": "drift" },
+    { "src": "uploads/sample/15_drink.mp4",     "inSec": 0.5, "beats": 1, "motion": "drift",     "note": "ここから音楽を落とす（ブレイク）" },
+    { "src": "uploads/sample/16_wide.mp4",      "inSec": 0.5, "beats": 1, "motion": { "preset": "hold", "scaleFrom": 1.04, "scaleTo": 1.04, "panFrom": [20, 0], "panTo": [-20, 0], "curve": "linear" }, "note": "無音の中のワイド（線形パン）" },
+    { "src": "uploads/sample/17_wide2.mp4",     "inSec": 0.5, "beats": 2, "motion": { "preset": "sCurve", "scaleTo": 2.0 }, "note": "2.0倍の大ズーム→2度目のドロップ" },
+    { "src": "uploads/sample/18_shelf.mp4",     "inSec": 0.5, "beats": 1, "motion": "settle",    "transitionIn": { "type": "whipBlur" }, "note": "ブラーから受ける" },
+    { "src": "uploads/sample/19_pour.mp4",      "inSec": 0.5, "beats": 1, "motion": "dome",      "note": "④シズル：注ぐ・持ち上げ" },
+    { "src": "uploads/sample/20_bite.mp4",      "inSec": 0.5, "beats": 1, "motion": "drift" },
+    { "src": "uploads/sample/21_detail.mp4",    "inSec": 0.5, "beats": 1, "motion": "drift" },
+    { "src": "uploads/sample/22_detail2.mp4",   "inSec": 0.5, "beats": 1, "motion": "pushAccel" },
+    { "src": "uploads/sample/23_detail3.mp4",   "inSec": 0.5, "beats": 1, "motion": "pushAccel" },
+    { "src": "uploads/sample/24_logo.mp4",      "inSec": 0.5, "beats": 2, "motion": "hold",      "note": "エンドカード：看板・ロゴ静止" }
+  ]
+}

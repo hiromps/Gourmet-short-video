@@ -14,6 +14,8 @@ Claude Codeの Agent Skills で自動生成するためのプロジェクト。
 | [`hiro-daihon`](.claude/skills/hiro-daihon/SKILL.md) | hiro本人 / Instagramアカウント oc.eat | oc.eat自身の投稿実績を最優先した企画・台本ルール。企画適性の採点、AIナレーションの自動生成・合成（Fish Audio, Holiday Twist音声）までワンストップ |
 | [`sayuri-daihon`](.claude/skills/sayuri-daihon/SKILL.md) | さゆり（ユーザーの配偶者） | hiro-daihonの女性版派生。テロップの見た目（フォント・配色）はhiro-daihonと完全共通にしつつ、文体とナレーション話速だけを差し替え |
 
+| [`cinematic-beat-edit`](.claude/skills/cinematic-beat-edit/SKILL.md) | 編集レイヤー（全スキル共通で併用） | 参考リール（GM Visuals系）を実測解析して言語化した「拍同期シネマティック編集」。BPM計測→1拍/2拍でカット→2キーフレームのズーム＋4種カーブ→ドロップ直撃の大ズーム＋ブラー遷移→無音ブレイク→暖色グレードを `cuts.json` で宣言しRemotionでレンダー。AE/Premiere/DaVinci/CapCutでの手動再現手順も収録 |
+
 この2スキルは実際の投稿 → インサイト分析 → スキル改訂のサイクルを繰り返し運用しており、
 禁止事項・テロップ仕様・ナレーション設計・キャプションテンプレートが他スキルより細かく
 整備・更新され続けている。新規のグルメ動画案件はまずこの2スキルを使う。
@@ -46,6 +48,8 @@ instagram-daihon / yui-daihon のエンジンをフォークして作られて�
 「東大阪のクレープ屋の台本作って」          → まひろ風/Yui風を明示すれば instagram-daihon / yui-daihon も利用可
 「この動画素材で編集して」（動画を添付）     → 編集モードでカット編集・テロップ付与・ナレーション合成まで実行
 「この5店舗分まとめて台本作って」           → 量産モードでキュー表→バッチ生成
+「この動画みたいにシネマティックに」「音ハメで」 → cinematic-beat-edit が編集レイヤーを担当（台本・テロップは上記スキル）
+「この参考動画の編集を解析して」（動画を添付）  → cinematic-beat-edit の解析スクリプトでカット・拍・ズーム・カーブを数値化
 ```
 
 どのスキルを使うかは依頼内容から自動判定される。特に指定がなければ現役の hiro-daihon /
